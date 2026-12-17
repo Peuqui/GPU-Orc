@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from . import __version__
 from .config import ConfigError, load_config
 from .hold import HoldFileError, HoldStore
 from .idle_run import run_if_idle
@@ -18,6 +19,7 @@ DEFAULT_CONFIG = Path("~/.config/gpu-orc/config.yaml")
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="gpu-orc", description="Frees GPUs on request.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="subcommand", required=True)
     serve = commands.add_parser("serve", help="run the HTTP service")
     serve.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help=f"default: {DEFAULT_CONFIG}")
@@ -44,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     orchestrator.start_hold_worker()
     server = GpuOrcServer((config.host, config.port), orchestrator, config.token)
     names = ", ".join(consumer.name for consumer in config.consumers)
-    print(f"gpu-orc listening on {config.host}:{config.port}, consumers: {names}", flush=True)
+    print(f"gpu-orc {__version__} listening on {config.host}:{config.port}, consumers: {names}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

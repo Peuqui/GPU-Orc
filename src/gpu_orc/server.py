@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
                 "caller_timeout_s": orchestrator.caller_timeout_s,
             })
         elif self.path == "/status":
-            self._answer(orchestrator.status)
+            self._answer(lambda: {"version": __version__, **orchestrator.status()})
         elif self.path == "/loading":
             self._answer(orchestrator.loading)
         elif self.path == "/work":

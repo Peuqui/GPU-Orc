@@ -62,7 +62,7 @@ cards, instead of every caller carrying its own copy of that logic.
 |---|---|
 | `GET /health` | version, `free_timeout_s` and the HTTP timeout callers should use |
 | `GET /loading` | which big models are loading right now, whether the cards are held (`held`) or a hold waits (`hold_requested`), for those who want to start something on a card |
-| `GET /status` | per GPU: memory, holders, unattributed memory; the queue; consumers that could not report |
+| `GET /status` | version; per GPU: memory, holders, unattributed memory; the queue; consumers that could not report |
 | `POST /free` | free GPUs: `{"gpus": [0, "GPU-…"] \| "all", ...}` or `{"model": "<name>", ...}` |
 | `POST /hold` | hold the cards for somebody: `{"owner": "...", "reason": "...", "model": "..." or null}`; answers at once with the requested hold, which turns active once no main model is loaded or loading (the requested model may run); another owner: 409 |
 | `POST /hold/grant` | a person grants a waiting hold: `{"owner": "...", "by": "..."}`; it clears once no work of others runs; no hold: 404, another owner: 409 |

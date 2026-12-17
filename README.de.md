@@ -65,7 +65,7 @@ Karten freiräumt, statt dass jeder Aufrufer eine eigene Kopie dieser Logik mitb
 |---|---|
 | `GET /health` | Version, `free_timeout_s` und das HTTP-Timeout, das Aufrufer nehmen sollen |
 | `GET /loading` | welche großen Modelle gerade laden, ob die Karten freigehalten werden (`held`) oder ein Halt wartet (`hold_requested`), für alle, die etwas auf einer Karte starten wollen |
-| `GET /status` | je Karte: Speicher, Halter, nicht zugeordneter Speicher; die Schlange; Verbraucher, die nichts melden konnten |
+| `GET /status` | Version; je Karte: Speicher, Halter, nicht zugeordneter Speicher; die Schlange; Verbraucher, die nichts melden konnten |
 | `POST /free` | Karten freiräumen: `{"gpus": [0, "GPU-…"] \| "all", ...}` oder `{"model": "<name>", ...}` |
 | `POST /hold` | Karten für jemanden freihalten: `{"owner": "...", "reason": "...", "model": "..." oder null}`; antwortet sofort mit dem angeforderten Halt, der aktiv wird, sobald kein Hauptmodell mehr geladen ist oder lädt (das angeforderte Modell darf laufen); anderer Eigentümer: 409 |
 | `POST /hold/grant` | ein Mensch gibt einen wartenden Halt frei: `{"owner": "...", "by": "..."}`; er räumt, sobald keine Arbeit anderer läuft; kein Halt: 404, anderer Eigentümer: 409 |
